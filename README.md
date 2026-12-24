@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/scarabee-sceau-or.svg">
+    <img src="images/scarabee-sceau-noir.svg" alt="Sceau du scarabée" width="128">
+  </picture>
+</p>
+
 # Forteresse
 
 Une porte devant la fenêtre. Elle t'avertit, elle ne t'enferme pas : c'est toujours toi qui décides. Forteresse dresse une herse devant les apps que tu choisis (Facebook, Instagram, peu importe) et t'aide à tenir **tes** résolutions.
