@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<!-- Forteresse et Volière — GPL-3.0-or-later. Page locale : aucun accès Internet. -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.45 var(--texte);padding:0 18px 96px;overflow-wrap:break-word}
+h1,h2,.gros{font-family:var(--titre);font-weight:400;line-height:1.1;margin:0}
+h1{font-size:38px;padding:22px 0 14px}
+h2{font-size:25px;margin:30px 0 10px}
+p{margin:0 0 10px}
+.pale{color:var(--pale)} .petit{font-size:14px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+.b{display:block;width:100%;min-height:50px;border-radius:6px;padding:10px 16px;background:var(--encre);color:var(--fond);font-weight:500;margin-top:12px}
+.b.creux{background:none;color:var(--encre);border:1px solid var(--trait)}
+.b:disabled{opacity:.45}
+.lien{min-height:44px;color:var(--encre);text-decoration:underline;text-underline-offset:4px}
+.bloc{background:var(--carte);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.rang{display:flex;align-items:center;gap:14px}
+.rang>.x{flex:1;min-width:0}
+.ic{width:40px;height:40px;flex:none;border-radius:10px;background:var(--filet)}
+.num{font-variant-numeric:tabular-nums}
+nav{position:fixed;inset:auto 0 0;background:var(--fond);border-top:1px solid var(--filet);display:flex;z-index:2}
+nav button{flex:1;min-height:62px;font-size:13px;color:var(--pale);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+nav [aria-current]{color:var(--encre)}
+/* aujourd'hui */
+.jour{text-align:center;padding:4px 0 6px}
+.jour svg{width:min(66vw,250px);display:block;margin:0 auto 14px}
+.jour .gros{font-size:46px}
+.jauge{height:8px;border-radius:4px;background:var(--filet);overflow:hidden;margin:12px 0 8px}
+.jauge i{display:block;height:100%;background:var(--encre);border-radius:4px}
+.jauge.trop i{background:var(--rouge)} .jauge.bon i{background:var(--vert)}
+.barres{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}
+.barres i{width:6px;height:20px;border-radius:2px;background:var(--trait)}
+.barres i.p{background:var(--encre)}
+.avis{border-left:3px solid var(--rouge);border-radius:0 var(--r) var(--r) 0}
+ol{margin:0 0 6px;padding-left:22px} li{margin-bottom:8px}
+/* semaine */
+.choix{display:flex;border:1px solid var(--filet);border-radius:6px;overflow:hidden;margin-bottom:14px}
+.choix button{flex:1;min-height:44px;font-size:15px;color:var(--pale)}
+.choix [aria-pressed=true]{background:var(--filet);color:var(--encre)}
+.sem{display:flex;align-items:center;justify-content:space-between}
+.sem button{width:48px;height:48px;font-size:24px} .sem button:disabled{opacity:.25}
+.graph{display:flex;gap:8px;height:190px;margin:14px 0 4px}
+.graph button{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;font-size:13px;color:var(--pale)}
+.col{position:relative;width:100%;height:132px;border-bottom:1px solid var(--trait);margin:4px 0 6px}
+.col i{position:absolute;bottom:0;left:18%;right:18%;border-radius:4px 4px 0 0;background:var(--pale)}
+.col i.trop{background:var(--rouge)}
+.col u{position:absolute;left:4%;right:4%;height:2px;background:var(--encre);opacity:.75}
+.graph [aria-pressed=true]{color:var(--encre);font-weight:600}
+.graph [aria-pressed=true] i:not(.trop){background:var(--encre)}
+.liste>div{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--filet)}
+.liste .ic{width:32px;height:32px;border-radius:8px}
+/* récompenses */
+.bdg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bdg .bloc{margin:0;padding:14px} .bdg .gros{font-size:21px;margin-bottom:6px}
+.bdg .non{background:none;border:1px dashed var(--trait);color:var(--pale)}
+/* feuille */
+#feuille{position:fixed;inset:0;background:var(--fond);z-index:5;overflow:auto;padding:0 18px 30px}
+#feuille[hidden]{display:none}
+.tete{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.tete button{min-width:48px;height:48px;font-size:26px}
+input[type=range]{width:100%;height:44px;accent-color:var(--encre);margin:0}
+input[type=text],input[type=number],input[type=search]{width:100%;min-height:50px;background:var(--carte);border:1px solid var(--trait);border-radius:6px;padding:0 14px}
+label{display:block;margin-top:18px}
+label .v{float:right;font-size:20px;font-weight:600}
+.app[hidden]{display:none!important}.app{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:left;border-bottom:1px solid var(--filet)}
+.bascule{width:52px;height:30px;border-radius:15px;background:var(--trait);position:relative;flex:none}
+.bascule::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--encre);top:3px;left:3px;transition:left .15s}
+.bascule[aria-checked=true]{background:var(--vert)} .bascule[aria-checked=true]::after{left:25px}
+#mot{position:fixed;left:18px;right:18px;bottom:78px;background:var(--encre);color:var(--fond);border-radius:6px;padding:13px 16px;z-index:9}
+#mot[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="stylesheet" href="style.css">
+<script src="planches.js"></script>
+<script src="style.js"></script>
+</head>
+<body>
+<main id="page"></main>
+<nav id="nav" aria-label="Sections"></nav>
+<div id="feuille" role="dialog" aria-modal="true" hidden></div>
+<div id="mot" role="status" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const ech=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const pl=(n,m)=>n+" "+m.split(" ").map(x=>n>1?x+"s":x).join(" ");
+const dur=ms=>{const m=Math.round(ms/6e4);return m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+String(m%60).padStart(2,"0"):"")};
+const quand=n=>pl(n,"passage")+" quand même";
+const JOURS=["lundi","mardi","mercredi","jeudi","vendredi","samedi","dimanche"];
+const SOCIAUX=["com.facebook.katana","com.instagram.android","com.zhiliaoapp.musically","com.facebook.orca","com.twitter.android","com.reddit.frontpage","com.snapchat.android","com.google.android.youtube","com.facebook.lite","com.instagram.barcelona","com.pinterest","com.linkedin.android","tv.twitch.android.app","com.discord"];
+let onglet="auj",sem=0,choisi=null,tout=false,V,f=null,listeApps=null;
+const icones={},noms={};
+const icone=p=>`<img class="ic" alt="" src="${icones[p]??=Pont.icone(p)}">`;
+const nom=p=>noms[p]??=(V.regles[p]?.nom||Pont.nom(p));
+
+document.title=M.nom;
+const ONG=M.onglets;
+
+function garde(){
+  if(!V.permission)return `<div class="bloc avis"><p><b>${M.accord}</b></p>
+   <p class="pale petit">${M.nom} voit seulement quelle app est à l'écran. Elle ne lit pas ton contenu et n'a pas Internet.</p>
+   <ol class="petit"><li>Ouvre <b>Accessibilité</b>, puis <b>Applications installées</b> (Installed apps), <b>${M.nom}</b>, et active-la.</li>
+   <li>Android dit que c'est un <b>paramètre restreint</b>? Va dans les infos de l'app, menu ⋮ en haut à droite, <b>Autoriser les paramètres restreints</b> (Allow restricted settings), puis reviens à l'étape 1.</li></ol>
+   <button class="b" data-a="acc">Ouvrir Accessibilité</button><button class="b creux" data-a="infos">Ouvrir les infos de l'app</button></div>`;
+  if(!V.actif)return `<div class="bloc avis"><p><b>${M.absent}</b></p><p class="pale petit">Désactive puis réactive ${M.nom} dans Accessibilité pour le réveiller.</p><button class="b" data-a="acc">Ouvrir Accessibilité</button></div>`;
+  return ""}
+
+const vues={
+auj(){
+  const a=V.aujourdhui,ks=Object.keys(V.regles);let h=`<h1>${M.nom}</h1>`+garde();
+  if(!ks.length)return h+`<div class="jour">${dessin(7,7)}<p>${M.accroche}</p><p class="pale">Choisis les apps, le nombre d'ouvertures par jour et leur durée. C'est toi qui fixes les règles.</p><button class="b" data-a="ajout">${M.premiere}</button></div>`;
+  let tot=0,res=0;for(const k of ks){const o=V.regles[k].o;tot+=o;res+=Math.max(0,o-(a.apps[k]?.o||0))}
+  const min=Math.round(a.ms/6e4),trop=a.ms>a.obj*6e4,pq=a.passages;
+  h+=`<div class="jour">${dessin(tot,res)}${M.legende(res,tot)}<div class="gros num">${dur(a.ms)}</div>
+   <div class="jauge ${trop?"trop":""}"><i style="width:${Math.min(100,a.ms/a.obj/600)}%"></i></div>
+   <p>${trop?`Objectif de ${a.obj} min dépassé. Demain, on reprend le cap.`:min===0?`Rien encore. Ton objectif : ${a.obj} min au maximum.`:`Encore ${Math.max(0,a.obj-min)} min avant ton objectif de ${a.obj} min.`}</p>
+   ${pq?`<p>${quand(pq)} aujourd'hui.${trop?"":" La journée ne comptera pas comme tenue."}</p>`:""}
+   ${V.serie?`<p class="pale">${V.serie>1?`Bravo, tu gardes le cap : ${V.serie} journées tenues de suite.`:"Bravo, ta dernière journée est tenue."}</p>`:""}</div>`;
+  for(const k of ks){const r=V.regles[k],u=a.apps[k]||{},q=Math.max(0,r.o-(u.o||0));
+   h+=`<div class="bloc rang">${icone(k)}<div class="x"><b>${ech(r.nom)}</b>
+    <div class="pale petit">${q?`Reste ${pl(q,"ouverture")} de ${r.m} min`:"Ouvertures épuisées"}${u.p?`<br>${quand(u.p)}`:""}</div>
+    ${r.o<=20?`<div class="barres" aria-hidden="true">${Array.from({length:r.o},(_,i)=>`<i class="${i<q?"p":""}"></i>`).join("")}</div>`:""}</div>
+    <span class="num">${dur(u.ms||0)}</span></div>`}
+  if(V.permission&&!V.notif)h+=`<div class="bloc"><p>Veux-tu recevoir les bravos et ton bilan de la semaine?</p><button class="b creux" data-a="notif">Activer les notifications</button></div>`;
+  return h},
+
+portes(){
+  const ks=Object.keys(V.regles),g=V.reglages;let h=`<h1>${M.onglets.portes[0]}</h1>`;
+  if(!ks.length)h+=`<p class="pale">${M.aucune}</p>`;
+  for(const k of ks){const r=V.regles[k],t=r.attente;
+   h+=`<button class="bloc rang" style="width:100%;text-align:left" data-a="regle" data-p="${ech(k)}">${icone(k)}<span class="x"><b>${ech(r.nom)}</b><br>
+    <span class="pale petit">${r.o?`${pl(r.o,"ouverture")} de ${r.m} min, ${dur(r.o*r.m*6e4)} max par jour`:"Aucune ouverture prévue"}</span>
+    ${t?`<br><span class="petit">Demain : ${t.retrait?M.retiree.toLowerCase():`${pl(t.o,"ouverture")} de ${t.m} min`}</span>`:""}</span><span class="pale">Modifier</span></button>`}
+  h+=`<button class="b" data-a="ajout">Ajouter une app</button><h2>Mes règles</h2>
+   <label>Objectif par jour, au total <span class="v num" id="o-objectif">${g.objectif} min</span><input type="range" min="5" max="240" step="5" value="${g.objectif}" data-r="objectif" data-u=" min"></label>
+   <label>Temps de souffler avant d'ouvrir <span class="v num" id="o-souffle">${g.souffle} s</span><input type="range" min="0" max="30" value="${g.souffle}" data-r="souffle" data-u=" s"></label>
+   <label>Temps pour revenir si tu sors par accident <span class="v num" id="o-tolerance">${g.tolerance} min</span><input type="range" min="0" max="15" value="${g.tolerance}" data-r="tolerance" data-u=" min"></label>
+   <p class="pale petit">Entrer coûte toujours une ouverture. Revenir à temps continue la même séance, avec les minutes qu'il restait. À zéro, sortir met fin à la séance.</p>
+   <div class="rang" style="margin-top:22px"><div class="x"><b id="lv">Verrou</b><div class="pale petit">Resserrer une règle marche tout de suite. L'assouplir attend à demain si l'app a déjà servi aujourd'hui.${g.verrouFin?" <b>Le verrou se lève demain.</b>":""}</div></div>
+   <button class="bascule" role="switch" aria-labelledby="lv" aria-checked="${g.verrou&&!g.verrouFin}" data-a="verrou"></button></div>
+   <h2>Mes données</h2><p class="pale petit">Tout reste dans ton téléphone. Tu peux sortir tes stats en CSV quand tu veux.</p><button class="b creux" data-a="csv">Exporter mes stats</button>
+   <p class="pale petit" style="margin-top:22px;text-align:center"><img src="athanor.png" alt="Emblème Athanor" width="64" height="64" style="display:block;margin:0 auto 8px">${M.nom} 0.5.0, logiciel libre sous licence GPL-3.0-or-later.<br>Copyright (C) 2026 DEZ245.</p>`;
+  return h},
+
+sem(){
+  const s=V.semaine,js=s.jours,d=x=>new Date(x+"T12:00").toLocaleDateString("fr-CA",{day:"numeric",month:"long"});
+  const val=j=>tout?Object.values(j.apps).reduce((a,b)=>a+(b.ms||0),0):j.ms;
+  const total=js.reduce((a,j)=>a+val(j),0),max=Math.max(6e4,...js.map(val),...(tout?[]:js.map(j=>j.obj*6e4)));
+  let h=`<h1>Semaine</h1><div class="sem"><button data-a="avant" aria-label="Semaine précédente" ${s.anterieure?"":"disabled"}>‹</button><span>${d(js[0].date)} au ${d(js[6].date)}</span><button data-a="apres" aria-label="Semaine suivante" ${sem<0?"":"disabled"}>›</button></div>
+  <div class="choix"><button data-a="tout" data-v="" aria-pressed="${!tout}">${M.apps}</button><button data-a="tout" data-v="1" aria-pressed="${tout}">Tout le téléphone</button></div>
+  <div class="gros num" style="font-size:42px">${dur(total)}</div>`;
+  if(!tout&&s.suivis){h+=`<p>${pl(s.tenus,"journée tenue")} sur ${s.suivis}.`;
+   if(s.avantSuivis&&sem<0){const e=s.avantMs-s.ms;h+=Math.abs(e)<6e4?" Pareil à la semaine d'avant.":e>0?` ${dur(e)} de moins que la semaine d'avant, bravo!`:` ${dur(-e)} de plus que la semaine d'avant.`}
+   if(s.passages)h+=` ${quand(s.passages)}.`;
+   h+="</p>"}
+  h+=`<div class="graph">`+js.map((j,i)=>{const v=val(j),trop=!tout&&j.etat===0;
+   return `<button data-a="jour" data-v="${i}" aria-pressed="${choisi===i}" aria-label="${JOURS[i]}, ${dur(v)}${trop?", journée pas tenue":""}"><span class="num">${v>=3e4?Math.round(v/6e4):""}</span><span class="col"><i class="${trop?"trop":""}" style="height:${v/max*100}%"></i>${!tout&&j.obj&&j.etat>=0?`<u style="bottom:${j.obj*6e4/max*100}%"></u>`:""}</span>${JOURS[i].slice(0,3)}</button>`}).join("")+`</div>
+  <p class="pale petit">En minutes.${tout?"":" Le trait horizontal est ton objectif; une barre rouge est une journée pas tenue."} Touche un jour pour le détail.</p>`;
+  const src=choisi===null?js:[js[choisi]],m={};
+  for(const j of src)for(const[k,a]of Object.entries(j.apps)){if(!tout&&!a.g)continue;const x=m[k]??={ms:0,o:0,e:0,g:0,p:0};x.p+=a.p||0;x.ms+=a.ms||0;x.o+=a.o||0;x.e+=a.e||0;x.g|=a.g||0}
+  const l=Object.entries(m).filter(([,a])=>a.ms>=3e4||a.o||a.e||a.p).sort((a,b)=>b[1].ms-a[1].ms);
+  h+=`<h2>${choisi===null?"Par app":JOURS[choisi][0].toUpperCase()+JOURS[choisi].slice(1)}</h2>`;
+  h+=l.length?`<div class="liste">`+l.map(([k,a])=>`<div>${icone(k)}<span style="flex:1;min-width:0">${ech(nom(k))}${a.g?`<br><span class="pale petit">${pl(a.o,"ouverture")}${a.e?`, ${a.e} fois non`:""}${a.p?`<br>${quand(a.p)}`:""}</span>`:""}</span><span class="num">${dur(a.ms)}</span></div>`).join("")+`</div>`:`<p class="pale">Rien à montrer pour cette période.</p>`;
+  return h},
+
+rec(){
+  const r=V.recompense;let h=`<h1>Récompenses</h1>`;
+  if(!r)h+=`<div class="bloc"><p><b>Promets-toi quelque chose</b></p><p class="pale petit">${M.idees} Fixe le nombre de journées tenues pour le mériter.</p><button class="b" data-a="recomp">Fixer ma récompense</button></div>`;
+  else h+=`<div class="bloc"><div class="gros" style="font-size:28px">${ech(r.texte)}</div><div class="jauge bon"><i style="width:${r.faits/r.jours*100}%"></i></div>
+   ${r.gagnee?`<p>Félicitations, c'est mérité.</p><button class="b" data-a="reclame">Je me la donne</button>`:`<p>${pl(r.faits,"journée tenue")} sur ${r.jours}. La journée compte une fois terminée.</p><button class="lien" data-a="abandon">Changer de récompense</button>`}</div>`;
+  h+=`<h2>${M.badges}</h2><div class="bdg">`+V.badges.map((b,i)=>`<div class="bloc ${b.date?"":"non"}">${M.badge(i,b.date)}<div class="gros">${ech(b.titre)}</div><div class="petit">${ech(b.texte)}</div>${b.date?`<div class="petit pale">Gagné le ${b.date}</div>`:""}</div>`).join("")+`</div>
+  <p class="pale" style="margin-top:14px">Tu as dit « pas maintenant » ${V.evites} fois.</p>`;
+  if(V.palmares.length)h+=`<h2>Déjà mérité</h2><div class="liste">`+V.palmares.map(p=>`<div><span style="flex:1">${ech(p.texte)}</span><span class="pale petit">${p.date}</span></div>`).join("")+`</div>`;
+  return h}};
+
+const tete=t=>`<div class="tete"><h2 style="margin:0;font-size:30px">${t}</h2><button data-a="ferme" aria-label="Fermer">×</button></div>`;
+const feuilles={
+ajout(){listeApps??=JSON.parse(Pont.apps()).sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
+  const rang=p=>{const i=SOCIAUX.indexOf(p);return i<0?99:i};
+  const l=listeApps.filter(a=>!V.regles[a.pkg]).sort((a,b)=>rang(a.pkg)-rang(b.pkg));
+  return tete("Quelle app?")+`<input type="search" placeholder="Chercher une app" aria-label="Chercher une app" id="cherche"><div id="apps">`+
+  l.map(a=>`<button class="app" data-a="regle" data-p="${ech(a.pkg)}" data-n="${ech(a.nom)}"><img class="ic" alt="" data-ic="${ech(a.pkg)}">${ech(a.nom)}</button>`).join("")+`</div>`},
+regle({p,n}){const r=V.regles[p],t=r?.attente&&!r.attente.retrait?r.attente:r,o=t?.o??5,m=t?.m??10;
+  return tete(ech(r?.nom||n))+`<div style="width:170px;margin:6px auto 0" id="ap">${dessin(o,o)}</div>
+  <label>Ouvertures par jour <span class="v num" id="o-o">${o}</span><input type="range" id="i-o" min="0" max="20" value="${o}"></label>
+  <label>Minutes par ouverture <span class="v num" id="o-m">${m}</span><input type="range" id="i-m" min="1" max="60" value="${m}"></label>
+  <p id="bilan" style="margin:18px 0 6px"></p>
+  <button class="b" data-a="poser">${r?"Enregistrer":M.poser}</button>
+  ${r?.attente?`<button class="b creux" data-a="annule">Annuler le changement de demain</button>`:""}${r?`<button class="b creux" data-a="retire">${M.retirer}</button>`:""}`},
+recomp(){return tete("Ma récompense")+`<label>Qu'est-ce que tu te promets?<input type="text" id="r-t" maxlength="80" placeholder="${M.idees.split(",")[0]}" style="margin-top:8px"></label>
+  <label>Journées tenues à faire <span class="v num" id="o-r">7</span><input type="range" id="r-j" min="1" max="60" value="7"></label><button class="b" data-a="fixer" style="margin-top:22px">C'est promis</button>`}};
+
+function dessiner(){
+  V=JSON.parse(Pont.vue(sem));
+  $("#page").innerHTML=vues[onglet]();
+  $("#nav").innerHTML=Object.entries(ONG).map(([k,[t,d]])=>`<button data-a="onglet" data-v="${k}" ${k===onglet?'aria-current="page"':""}><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>${t}</button>`).join("")}
+function ouvrir(n,arg={}){f={n,...arg};const e=$("#feuille");e.innerHTML=feuilles[n](f);e.hidden=false;e.scrollTop=0;
+  if(n==="regle")bilan();
+  if(n==="ajout"){const o=new IntersectionObserver(x=>x.forEach(i=>{if(i.isIntersecting){const p=i.target.dataset.ic;i.target.src=icones[p]??=Pont.icone(p);o.unobserve(i.target)}}),{root:e});e.querySelectorAll("[data-ic]").forEach(i=>o.observe(i))}}
+function fermer(){f=null;$("#feuille").hidden=true;$("#feuille").innerHTML="";dessiner()}
+function bilan(){const o=+$("#i-o").value,m=+$("#i-m").value;$("#o-o").textContent=o;$("#o-m").textContent=m;$("#ap").innerHTML=dessin(o,o);
+  $("#bilan").textContent=o?`Au maximum ${dur(o*m*6e4)} par jour.`:`Aucune ouverture prévue. ${M.lobjet} t'avertira à chaque fois.`}
+let mt;function mot(t){const e=$("#mot");e.textContent=t;e.hidden=false;clearTimeout(mt);mt=setTimeout(()=>e.hidden=true,3600)}
+const DEMAIN="Noté. Ça s'applique à partir de demain.";
+const actes={
+  onglet(d){onglet=d.v;sem=0;choisi=null;dessiner();scrollTo(0,0)},
+  acc(){Pont.ouvrirAccessibilite()},infos(){Pont.ouvrirInfos()},notif(){Pont.demanderNotif()},csv(){Pont.exporter()},
+  ajout(){ouvrir("ajout")},recomp(){ouvrir("recomp")},ferme:fermer,
+  regle(d){ouvrir("regle",{p:d.p,n:d.n})},
+  poser(){const nv=!V.regles[f.p],r=Pont.regler(f.p,V.regles[f.p]?.nom||f.n,+$("#i-o").value,+$("#i-m").value);fermer();mot(r==="demain"?DEMAIN:nv?M.posee:"Règle enregistrée.")},
+  retire(){const r=Pont.retirer(f.p);fermer();mot(r==="demain"?DEMAIN:M.retiree+".")},
+  annule(){Pont.annulerAttente(f.p);fermer();mot("Changement annulé.")},
+  verrou(){const g=V.reglages,on=g.verrou&&!g.verrouFin,r=Pont.reglage("verrou",on?0:1);dessiner();mot(r==="demain"?"Le verrou se lève demain.":on?"Verrou levé.":"Verrou en place.")},
+  avant(){sem--;choisi=null;dessiner()},apres(){sem++;choisi=null;dessiner()},
+  tout(d){tout=!!d.v;dessiner()},jour(d){choisi=choisi===+d.v?null:+d.v;dessiner()},
+  fixer(){const t=$("#r-t").value.trim();if(!t){$("#r-t").focus();return mot("Écris d'abord ta récompense.")}Pont.fixerRecompense(t,+$("#r-j").value);fermer();mot("C'est promis. À toi de jouer.")},
+  abandon(){Pont.abandonnerRecompense();dessiner()},reclame(){Pont.reclamer();dessiner();mot("Félicitations! Profites-en.")}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)actes[b.dataset.a](b.dataset)});
+document.addEventListener("input",e=>{const i=e.target;
+  if(i.id==="i-o"||i.id==="i-m")bilan();
+  else if(i.id==="r-j")$("#o-r").textContent=i.value;
+  else if(i.dataset.r)$("#o-"+i.dataset.r).textContent=i.value+i.dataset.u;
+  else if(i.id==="cherche"){const q=i.value.toLowerCase();document.querySelectorAll("#apps .app").forEach(b=>b.hidden=!b.dataset.n.toLowerCase().includes(q))}});
+document.addEventListener("change",e=>{const i=e.target;if(i.dataset.r){const r=Pont.reglage(i.dataset.r,+i.value);dessiner();mot(r==="demain"?DEMAIN:"Enregistré.")}});
+window.rafraichir=()=>{if(!f)dessiner()};
+window.retour=()=>{if(f){fermer();return true}if(onglet!=="auj"){actes.onglet({v:"auj"});return true}return false};
+dessiner();
+</script>
+</body>
+</html>

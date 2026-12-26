@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Forteresse</string>
+    <string name="service">Forteresse regarde seulement quelle app est à l\'écran, pour fermer la porte devant celles que tu as choisies. Elle ne lit pas ce qui est affiché ni ce que tu écris, et elle n\'a pas accès à Internet.</string>
+    <color name="fond">#0E0D0C</color>
+    <style name="Style" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@color/fond</item>
+        <item name="android:navigationBarColor">@color/fond</item>
+    </style>
+</resources>

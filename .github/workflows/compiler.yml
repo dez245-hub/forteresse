@@ -1,0 +1,15 @@
+name: Compiler
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends default-jdk-headless aapt apksigner zipalign dalvik-exchange libandroid-23-java libandroid-json-org-java
+      - run: ./tester.sh forteresse && ./tester.sh voliere
+      # Sans ta clé, l'APK est signé avec une clé jetable : bon pour tester, pas pour mettre à jour.
+      - run: ./compiler.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: "*.apk"
