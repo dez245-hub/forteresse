@@ -1,0 +1,4 @@
+/* Forteresse : la nuit, la pierre et l'os */
+@font-face{font-family:Gothique;src:url(UnifrakturCook-Bold.ttf)}
+:root{--fond:#0e0d0c;--carte:#1b1917;--filet:#36322e;--encre:#e8e0d0;--pale:#a59c8e;--trait:#4a443e;--rouge:#d9653f;--vert:#8fae6b;--r:8px;--titre:Gothique,serif;--texte:Roboto,system-ui,sans-serif}
+html{color-scheme:dark}

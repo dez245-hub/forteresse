@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nom">Volière</string>
+    <string name="service">Volière regarde seulement quelle app est à l\'écran, pour présenter la cage devant celles que tu as choisies. Elle ne lit pas ce qui est affiché ni ce que tu écris, et elle n\'a pas accès à Internet.</string>
+    <color name="fond">#EFE7D2</color>
+    <style name="Style" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fond</item>
+        <item name="android:statusBarColor">@color/fond</item>
+        <item name="android:navigationBarColor">@color/fond</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

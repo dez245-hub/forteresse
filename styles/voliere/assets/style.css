@@ -1,0 +1,27 @@
+/* Volière : une planche d'encyclopédie, encre et lavis sur papier */
+@font-face{font-family:Fell;src:url(IMFELLDoublePica-Regular.ttf)}
+@font-face{font-family:Fell;font-style:italic;src:url(IMFELLDoublePica-Italic.ttf)}
+@font-face{font-family:Alegreya;font-weight:400 900;src:url(Alegreya.ttf)}
+:root{--fond:#efe7d2;--carte:#f7f1e1;--filet:#cfc4a6;--encre:#2f352b;--pale:#605f4e;--trait:#a89c7c;--rouge:#a43a2f;--vert:#5f7a4c;--r:2px;--titre:Fell,serif;--texte:Alegreya,Georgia,serif}
+html{color-scheme:light}
+body{font-size:18px;line-height:1.4}
+.petit,nav button{font-size:15.5px} nav button{font-size:14.5px}
+h1{text-align:center;font-size:42px;padding:22px 0 12px;margin-bottom:18px;border-bottom:3px double var(--encre)}
+h2{font-size:29px}
+.bloc{border:1px solid var(--trait);outline:1px solid var(--trait);outline-offset:-5px;padding:18px}
+.avis{border:1px solid var(--rouge);outline-color:var(--rouge);border-radius:var(--r)}
+.b{border-radius:2px;font-weight:600} .b.creux{border-color:var(--encre)}
+.ic{border-radius:50%} .liste .ic{border-radius:50%}
+.jour svg{width:min(74vw,290px);margin-bottom:4px}
+.fig{font-family:var(--titre);font-style:italic;color:var(--pale);font-size:16px}
+.jour .gros{font-size:54px}
+.jauge{border:1px solid var(--encre);background:none;border-radius:0;height:10px} .jauge i{border-radius:0;background:var(--vert)}
+.barres i{width:2.5px;border-radius:0;height:22px;background:var(--trait);opacity:.7} .barres i.p{background:var(--encre);opacity:1} .barres{gap:7px}
+.choix{border-color:var(--encre);border-radius:2px} .choix button{font-size:17px} .choix [aria-pressed=true]{background:var(--encre);color:var(--fond)}
+.graph button{font-size:15px} .col i{background:#9db083;border:1px solid var(--encre);border-bottom:0;border-radius:3px 3px 0 0} .col i.trop{background:var(--rouge)}
+.graph [aria-pressed=true] i:not(.trop){background:var(--vert)}
+.bdg .bloc{text-align:center;padding:14px 12px} .bdg .bloc svg{width:100%;max-width:128px;display:block;margin:0 auto 4px}
+.bdg .gros{font-size:22px;margin:2px 0 6px} .bdg .fig{font-size:14.5px;display:block}
+.bdg .non{border:1px solid var(--filet);outline-color:var(--filet)} .bdg .non svg{opacity:.45}
+#mot{border-radius:2px}
+.bascule::after{background:var(--carte)}
