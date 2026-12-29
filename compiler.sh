@@ -11,7 +11,11 @@ VERSION=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
 # Ta clé de signature : garde-la précieusement et ne la publie jamais.
 # Sans la même clé, une mise à jour ne s'installe pas par-dessus l'ancienne version.
 CLE=${CLE:-cle/forteresse.jks}
-export CLE_MDP=${CLE_MDP:-forteresse}
+# Le mot de passe n'est jamais écrit ici : donne-le avec CLE_MDP=... ou tape-le quand c'est demandé.
+if [ -z "${CLE_MDP:-}" ]; then
+  if [ -t 0 ]; then read -rsp "Mot de passe de la clé : " CLE_MDP; echo
+  else CLE_MDP=$(head -c 18 /dev/urandom | base64); fi   # sans clavier (GitHub) : clé jetable
+fi; export CLE_MDP
 if [ ! -f "$CLE" ]; then
   mkdir -p "$(dirname "$CLE")"
   keytool -genkeypair -keystore "$CLE" -alias forteresse -keyalg RSA -keysize 3072 -validity 18250 \
